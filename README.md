@@ -12,4 +12,27 @@ oc wait --for=condition=Ready pod -lapp.kubernetes.io/name=openshift-gitops-repo
 oc -n openshift-gitops adm policy add-cluster-role-to-user cluster-admin -z openshift-gitops-argocd-application-controller
 ```
 
-
+# create new CatalogSource
+```
+cat << EOF > cs.yaml
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: cs-redhat-operator-index-v4-22-177789
+  namespace: openshift-marketplace
+spec:
+  displayName: Red Hat Operator Index (v4.22)
+  image: registry.redhat.io/redhat/redhat-operator-index:v4.22
+  publisher: Red Hat
+  sourceType: grpc
+  grpcPodConfig:
+    securityContextConfig: restricted
+    extractContent:
+      cacheDir: /tmp/cache
+      catalogDir: /configs
+    memoryTarget: 30Mi
+  updateStrategy:
+    registryPoll:
+      interval: 240m
+  EOF
+```
