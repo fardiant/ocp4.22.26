@@ -50,7 +50,7 @@
           "command": [
             "/bin/bash"
           ],
-          "image": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9",
+          "image": "registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9:v2.16.0",
           "name": "policy-generator-install",
           "imagePullPolicy": "Always",
           "volumeMounts": [
