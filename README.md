@@ -14,7 +14,7 @@ oc -n openshift-gitops adm policy add-cluster-role-to-user cluster-admin -z open
 
 # create new CatalogSource
 ```
-cat << EOF > cs.yaml
+cat << 'EOF' > cs.yaml
 apiVersion: operators.coreos.com/v1alpha1
 kind: CatalogSource
 metadata:
@@ -30,9 +30,12 @@ spec:
     extractContent:
       cacheDir: /tmp/cache
       catalogDir: /configs
-    memoryTarget: 30Mi
+    memoryTarget: 512Mi
   updateStrategy:
     registryPoll:
       interval: 240m
-  EOF
+EOF
+
+oc apply -f cs.yaml
+
 ```
